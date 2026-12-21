@@ -166,7 +166,6 @@ Full details are in [`results_eda/RESULTS.md`](results_eda/RESULTS.md) and [`res
 | `results_protein/` | Output of the Python script (start with `RESULTS.md`) |
 | `results_eda/` | Output of the R script (start with `RESULTS.md`): CSV tables and figures `01`–`07f` |
 | `Oh_JASN_2026.pptx` | Slide deck (21 slides) that presents the re-analysis |
-| `Oh_JASN_2026_QA_prep.md` | Likely questions and answers for the talk |
 | `GSE308560_series_matrix.txt` | GEO series matrix: metadata plus the bridge-normalised NPX (the modelling input) |
 | `GSE308560_metadata.txt` | GEO sample characteristics |
 | `GSE308560_Olink_raw_count_data_for_GEO.csv` | GEO raw NGS counts, used for annotation and QC |
