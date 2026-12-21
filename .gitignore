@@ -1,0 +1,12 @@
+# OS / editor
+.DS_Store
+.Rhistory
+.RData
+__pycache__/
+*.pyc
+.venv/
+
+# Publisher-copyrighted material (download from the journal; see README)
+Systemic Proteome Profiling*.pdf
+jsn_2026_03_02_sehoon_1_sdc*.pdf
+jsn_2026_03_02_sehoon_1_sdc*.xlsx

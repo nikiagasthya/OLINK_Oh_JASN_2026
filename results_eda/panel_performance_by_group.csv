@@ -1,0 +1,11 @@
+"cohort","group","n","auroc_score","sensitivity","ppv"
+"discovery","Control",24,1,1,1
+"discovery","FSGS",14,1,1,1
+"discovery","IgAN",46,1,1,1
+"discovery","MCD",48,1,1,1
+"discovery","MN",15,1,1,1
+"validation","Control",14,0.984909456740443,0.857142857142857,0.666666666666667
+"validation","FSGS",14,0.784708249496982,0.5,0.5
+"validation","IgAN",32,0.799528301886792,0.53125,0.708333333333333
+"validation","MCD",15,0.976190476190476,0.933333333333333,0.666666666666667
+"validation","MN",10,0.973333333333333,0.8,1

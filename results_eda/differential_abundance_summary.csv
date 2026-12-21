@@ -1,0 +1,13 @@
+"comparison","adjusted","n_fdr05","n_up","n_down"
+"FSGS vs rest",FALSE,555,552,3
+"IgAN vs rest",FALSE,803,96,707
+"MCD vs rest",FALSE,1112,898,214
+"MN vs rest",FALSE,357,352,5
+"FSGS vs Control",TRUE,2106,2056,50
+"FSGS vs rest",TRUE,130,130,0
+"IgAN vs Control",TRUE,1557,1498,59
+"IgAN vs rest",TRUE,484,80,404
+"MCD vs Control",TRUE,1846,1707,139
+"MCD vs rest",TRUE,1146,931,215
+"MN vs Control",TRUE,392,379,13
+"MN vs rest",TRUE,2,2,0

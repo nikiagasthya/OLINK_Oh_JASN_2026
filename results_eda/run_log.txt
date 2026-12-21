@@ -1,0 +1,162 @@
+
+==== 0. Load data ====
+Samples: 232; UPCR non-numeric for 38 samples (U/A albumin negative)
+NPX: 5414 proteins x 232 samples (24 internal control assays dropped); missing values: 0
+Raw counts aligned to GSM using raw_count_column_to_gsm.csv (median r_best = 0.93)
+
+==== 1. Metadata audit and Table 1 ====
+                variable          Control             FSGS               IgAN
+                       n               38               28                 78
+        age median [IQR] 41.0 [39.0-46.8] 52.0 [36.0-59.0]   36.0 [29.0-43.0]
+       egfr median [IQR] 90.5 [84.0-99.5] 86.3 [60.6-98.2] 107.2 [88.7-118.3]
+       upcr median [IQR]                -    3.8 [1.6-7.1]      1.4 [0.4-2.7]
+                 sex = F         26 (68%)         10 (36%)           47 (60%)
+                 sex = M         12 (32%)         18 (64%)           31 (40%)
+       hypertension = No        38 (100%)         14 (50%)          78 (100%)
+      hypertension = Yes           0 (0%)         14 (50%)             0 (0%)
+           diabetes = No        38 (100%)        28 (100%)          78 (100%)
+          diabetes = Yes           0 (0%)           0 (0%)             0 (0%)
+  immunosuppressant = No        38 (100%)         26 (93%)          78 (100%)
+ immunosuppressant = Yes           0 (0%)           2 (7%)             0 (0%)
+          batch = batch1        38 (100%)         14 (50%)           46 (59%)
+          batch = batch2           0 (0%)         14 (50%)           32 (41%)
+      cohort = discovery         24 (63%)         14 (50%)           46 (59%)
+     cohort = validation         14 (37%)         14 (50%)           32 (41%)
+            center = AJH        38 (100%)           0 (0%)             0 (0%)
+            center = BRM           0 (0%)          3 (11%)             6 (8%)
+            center = DSM           0 (0%)          3 (11%)           17 (22%)
+            center = KNU           0 (0%)          4 (14%)             5 (6%)
+           center = SNUH           0 (0%)         14 (50%)           46 (59%)
+            center = SSV           0 (0%)          4 (14%)             4 (5%)
+             bridge = No         37 (97%)        28 (100%)           72 (92%)
+            bridge = Yes           1 (3%)           0 (0%)             6 (8%)
+                MCD                MN      p_value
+                 63                25           NA
+   38.0 [26.5-45.5]  59.0 [52.0-65.0] 4.182424e-12
+ 110.7 [98.3-120.8] 93.0 [74.3-102.7] 1.267143e-07
+     7.3 [5.2-10.5]     4.9 [2.8-8.3] 4.609323e-23
+           16 (25%)           8 (32%) 9.999000e-05
+           47 (75%)          17 (68%) 9.999000e-05
+           52 (83%)          11 (44%) 9.999000e-05
+           11 (17%)          14 (56%) 9.999000e-05
+           62 (98%)          24 (96%) 2.148785e-01
+             1 (2%)            1 (4%) 2.148785e-01
+           54 (86%)         25 (100%) 3.999600e-04
+            9 (14%)            0 (0%) 3.999600e-04
+           48 (76%)          15 (60%) 9.999000e-05
+           15 (24%)          10 (40%) 9.999000e-05
+           48 (76%)          15 (60%) 1.092891e-01
+           15 (24%)          10 (40%) 1.092891e-01
+             0 (0%)            0 (0%) 9.999000e-05
+             3 (5%)            2 (8%) 9.999000e-05
+           11 (17%)           5 (20%) 9.999000e-05
+             0 (0%)           3 (12%) 9.999000e-05
+           48 (76%)          15 (60%) 9.999000e-05
+             1 (2%)            0 (0%) 9.999000e-05
+           62 (98%)         25 (100%) 2.756724e-01
+             1 (2%)            0 (0%) 2.756724e-01
+- All 38 controls come from a single center (AJH); no patient comes from AJH, so center and control status are fully confounded.
+- batch2 contains only validation-cohort patients (71); batch1 holds every control and every discovery patient. Batch, cohort and center are therefore not separable.
+- UPCR is text ('U/A albumin negative') for all controls; treated as missing.
+- Hypertension = Yes in Control 0/38, FSGS 14/28, IgAN 0/78, MCD 11/63, MN 14/25; it is 'No' for every IgAN patient and control, which looks like a recording artefact.
+- Diabetes (2) and immunosuppressant use (11) are too rare to adjust for.
+- Bridge samples: 8 flagged, all in batch1; their batch2 replicate measurements are not in GEO, so bridge reproducibility cannot be checked.
+
+==== 2. Sample-level QC ====
+Samples flagged as possible outliers (|robust z| > 3 on median NPX, mean correlation or PCA distance): 16
+        gsm   group  batch   median_npx  mean_cor pca_dist
+ GSM9248024    FSGS batch1  0.772839561 0.5677656 4.871499
+ GSM9248059    IgAN batch1  0.226771458 0.3997463 3.261520
+ GSM9248083     MCD batch1  0.594510459 0.5131318 4.914084
+ GSM9248106     MCD batch1  0.429832505 0.5376170 5.281357
+ GSM9248107     MCD batch1  0.168095216 0.4249494 9.717495
+ GSM9248111     MCD batch1  0.007344858 0.4418550 8.150239
+ GSM9248114     MCD batch1  0.369019356 0.5474719 5.320007
+ GSM9248126     MCD batch1  0.682916264 0.5468760 4.754723
+ GSM9248130      MN batch1  0.292286753 0.5272452 5.883937
+ GSM9248174 Control batch1  0.544746979 0.3973402 5.183282
+ GSM9248192    IgAN batch2 -0.147718707 0.3878220 3.760703
+ GSM9248193    IgAN batch2  1.564363652 0.5179310 9.540696
+ GSM9248199    IgAN batch2  0.617821628 0.5059021 4.931401
+ GSM9248201    IgAN batch2  0.180183517 0.4910028 5.143245
+ GSM9248234    FSGS batch2  0.811141800 0.4959827 4.726733
+ GSM9248235    FSGS batch2  0.533379266 0.3680040 5.856925
+
+==== 3. Global structure: PCA, variance partitioning, clustering ====
+Median per-protein partial R² (all samples): group=0.030, batch=0.010, age=0.003, sex=0.004, egfr=0.002, residual=0.912
+Proteins where disease group explains more variance than batch+age+sex+eGFR combined: 2721
+
+==== 4. Clinical associations ====
+Proteins with FDR < 0.05: eGFR 411, log UPCR (patients) 1431, age 883
+Sex markers (M-up: INSL3,SPINT3,EDDM3B,TEX101,ACRV1; F-up: PAEP,PZP,OVGP1,LEP,SHBG); possible sex mismatches: 2
+        gsm group sex   sex_score
+ GSM9248090   MCD   M -1.50220990
+ GSM9248219   MCD   F -0.09637865
+
+==== 5. Differential abundance (limma) ====
+      comparison adjusted n_fdr05 n_up n_down
+    FSGS vs rest    FALSE     555  552      3
+    IgAN vs rest    FALSE     803   96    707
+     MCD vs rest    FALSE    1112  898    214
+      MN vs rest    FALSE     357  352      5
+ FSGS vs Control     TRUE    2106 2056     50
+    FSGS vs rest     TRUE     130  130      0
+ IgAN vs Control     TRUE    1557 1498     59
+    IgAN vs rest     TRUE     484   80    404
+  MCD vs Control     TRUE    1846 1707    139
+     MCD vs rest     TRUE    1146  931    215
+   MN vs Control     TRUE     392  379     13
+      MN vs rest     TRUE       2    2      0
+Adjusted models include batch, age, sex and eGFR (disease vs Control: age, sex, eGFR; all controls are batch1).
+ group paper_n ours_unadj_n overlap   jaccard
+  FSGS     202          555     170 0.2896082
+  IgAN     511          803     480 0.5755396
+   MCD     880         1112     800 0.6711409
+    MN      48          357      46 0.1281337
+ disease     r_all n_sig_disc r_sig_disc sign_agree_sig
+    FSGS 0.1500454        612  0.1438723      0.9084967
+    IgAN 0.3379819        703  0.6799608      0.9046942
+     MCD 0.4891376       1075  0.8152508      0.9525581
+      MN 0.1634499         82  0.6274847      0.9878049
+Pathway enrichment not run: clusterProfiler/fgsea are not installed. The paper's GO results are in Table S8 (sdc8).
+
+==== 6. Raw counts vs NPX ====
+Proteins with raw count <= 10 in >50% of samples (likely near detection limit): 35
+Median per-protein Spearman(log2 raw count, NPX): 0.90
+
+==== 7. Published protein panel (Table S3A, model without clinical variables) ====
+Panel: 93 proteins, all found in the NPX matrix
+     cohort   group   panel all_proteins random_mean random_q95 panel_pct_rank
+  discovery Control  0.1207      0.04796     0.04861     0.0786          1.000
+  discovery    FSGS -0.0391     -0.03390    -0.03648    -0.0071          0.435
+  discovery    IgAN  0.0765      0.00298    -0.00057     0.0222          1.000
+  discovery     MCD  0.0356     -0.03141    -0.03815    -0.0202          1.000
+  discovery      MN  0.0690     -0.00331    -0.00772     0.0222          1.000
+ validation Control  0.2031      0.10361     0.10341     0.1587          1.000
+ validation    FSGS -0.1188     -0.07847    -0.08561    -0.0559          0.015
+ validation    IgAN -0.0611     -0.06397    -0.07322    -0.0421          0.745
+ validation     MCD -0.0118     -0.01225    -0.02012     0.0160          0.620
+ validation      MN  0.0278     -0.00120    -0.00511     0.0373          0.895
+     cohort   group  n auroc_score sensitivity   ppv
+  discovery Control 24       1.000       1.000 1.000
+  discovery    FSGS 14       1.000       1.000 1.000
+  discovery    IgAN 46       1.000       1.000 1.000
+  discovery     MCD 48       1.000       1.000 1.000
+  discovery      MN 15       1.000       1.000 1.000
+ validation Control 14       0.985       0.857 0.667
+ validation    FSGS 14       0.785       0.500 0.500
+ validation    IgAN 32       0.800       0.531 0.708
+ validation     MCD 15       0.976       0.933 0.667
+ validation      MN 10       0.973       0.800 1.000
+Panel classifier accuracy: discovery 1.000 (in-sample), validation 0.682; balanced accuracy: discovery 1.000, validation 0.724
+         predicted
+true      Control FSGS IgAN MCD MN
+  Control      12    0    2   0  0
+  FSGS          2    7    3   2  0
+  IgAN          4    6   17   5  0
+  MCD           0    1    0  14  0
+  MN            0    0    2   0  8
+Panel proteins: median partial R² group 0.094, eGFR 0.002, batch 0.010; batch > group for 9 proteins
+
+==== Writing RESULTS.md ====
+Done. Results in /Users/nikkiprincess/Desktop/PredictRX/TestData/Oh_JASN_2026/results_eda

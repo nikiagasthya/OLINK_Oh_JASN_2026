@@ -1,0 +1,65 @@
+Loading data ...
+  NPX: 232 samples x 5414 proteins (24 internal control assays dropped)
+cohort   discovery  validation  Total
+group                                
+Control         24          14     38
+FSGS            14          14     28
+IgAN            46          32     78
+MCD             48          15     63
+MN              15          10     25
+Total          147          85    232
+  raw->GSM link: median r_best=0.93, median r_second=0.20
+
+Train (discovery) n=147 | External test (validation) n=85
+
+Nested 5x5 CV on discovery cohort ...
+  outer fold 1: 1761 DEPs
+  outer fold 2: 1725 DEPs
+  outer fold 3: 1933 DEPs
+  outer fold 4: 1891 DEPs
+  outer fold 5: 1849 DEPs
+class  Control   FSGS   IgAN    MCD     MN   mean
+top_n                                            
+5        0.971  0.602  0.882  0.913  0.903  0.854
+10       0.985  0.617  0.874  0.941  0.882  0.860
+20       0.988  0.693  0.924  0.949  0.908  0.892
+50       0.997  0.752  0.934  0.958  0.903  0.909
+
+Benchmark (nested CV, DEP-filtered features) ...
+               Control   FSGS   IgAN    MCD     MN   mean
+random_forest    0.987  0.793  0.947  0.940  0.921  0.918
+linear_svm       0.988  0.711  0.956  0.939  0.905  0.900
+
+Fitting final model (top 20 per class) on full discovery ...
+  2122 DEPs -> 90 final features
+
+External validation AUROC (95% bootstrap CI):
+  Control  0.983 (0.96-1.00)
+  FSGS     0.721 (0.56-0.86)
+  IgAN     0.791 (0.68-0.88)
+  MCD      0.918 (0.85-0.97)
+  MN       0.959 (0.90-0.99)
+  mean     0.874
+
+Confusion matrix (validation):
+              pred_Control  pred_FSGS  pred_IgAN  pred_MCD  pred_MN
+true_Control            12          0          2         0        0
+true_FSGS                3          0          4         4        3
+true_IgAN                4          0         20         8        0
+true_MCD                 0          0          0        15        0
+true_MN                  0          1          1         1        7
+              precision    recall  f1-score   support
+
+     Control       0.63      0.86      0.73        14
+        FSGS       0.00      0.00      0.00        14
+        IgAN       0.74      0.62      0.68        32
+         MCD       0.54      1.00      0.70        15
+          MN       0.70      0.70      0.70        10
+
+    accuracy                           0.64        85
+   macro avg       0.52      0.64      0.56        85
+weighted avg       0.56      0.64      0.58        85
+
+Overlap with published Supp. Table 3A: 62/93 proteins
+
+Outputs written to /Users/nikkiprincess/Desktop/PredictRX/TestData/Oh_JASN_2026/results_protein
